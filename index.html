@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief: Reclutamiento con IA · Gobierno de Yucatán</title>
+<meta name="description" content="Brief para automatizar la atención, calificación y ruteo de candidatos con un agente de IA de Marblism.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf9f3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face{font-family:"Slussen";src:url("fonts/Slussen-Compressed-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+  :root{
+    --display:"Slussen","Inter",sans-serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,sans-serif;
+    --paper:#fbf9f3;--ink:#111110;--muted:#716e66;--line:#e4e0d3;--yellow:#ffd400;--red:#c8321e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--yellow);color:var(--ink)}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 24px 56px}
+
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:36px}
+  .top img{height:22px;width:auto;display:block}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:4px 12px}
+
+  h1{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,7.5vw,68px);line-height:.95;margin-bottom:14px}
+  .sub{font-size:18px;font-weight:500;max-width:640px;margin-bottom:18px}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:44px}
+  .facts span{font-size:12px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:4px 12px}
+  .facts span.y{background:var(--yellow)}
+
+  section{margin-bottom:44px}
+  h2{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(26px,4.4vw,36px);line-height:1;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+  h2 .n{font-size:.7em;background:var(--ink);color:var(--yellow);padding:4px 8px 2px;line-height:1}
+  #hoy h2 .n{background:var(--red);color:var(--paper)}
+  .note{color:var(--muted);font-size:14px;margin:12px 0 4px}
+
+  ul{list-style:none}
+  li{position:relative;padding:10px 0 10px 28px;border-bottom:1px solid var(--line)}
+  li::before{position:absolute;left:4px;top:10px;font-weight:700;content:"→"}
+  #hoy li::before{content:"✕";color:var(--red)}
+  #exito li::before{content:"✓"}
+
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border:2px solid var(--ink)}
+  .step{padding:16px 14px;border-right:1px solid var(--ink);background:#fff}
+  .step:last-child{border-right:0}
+  .step .k{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:26px;line-height:1;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
+  .step .k i{font-style:normal;font-size:14px;background:var(--yellow);padding:2px 6px 0}
+  .step p{font-size:13.5px}
+
+  .deal{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .box{border:2px solid var(--ink);padding:18px 18px 8px;background:#fff}
+  .box.main{background:var(--ink);color:var(--paper)}
+  .box h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:26px;line-height:1;margin-bottom:4px}
+  .box .lbl{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;margin-bottom:10px;background:var(--yellow);color:var(--ink)}
+  .box.opt .lbl{background:var(--line)}
+  .box li{border-color:rgba(128,128,128,.25);font-size:14px}
+  .box.main li::before{color:var(--yellow)}
+
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .ph{border-top:4px solid var(--ink);padding-top:10px}
+  .ph b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .ph h4{font-size:16px;margin-bottom:4px}
+  .ph p{font-size:14px}
+
+  footer{border-top:1px solid var(--ink);padding-top:16px;font-size:12.5px;color:var(--muted)}
+
+  @media (max-width:720px){
+    .flow{grid-template-columns:1fr 1fr}
+    .step:nth-child(2){border-right:0}
+    .step:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+    .deal,.phases{grid-template-columns:1fr}
+  }
+  @media print{
+    body{font-size:12px}.wrap{padding:0}section{margin-bottom:22px;break-inside:avoid}
+    .facts{margin-bottom:24px}h1{font-size:44px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <img src="images/marblism-logo.png" alt="Marblism">
+    <span class="tag">Brief</span>
+  </div>
+
+  <h1>Reclutamiento con IA para el Gobierno de Yucatán</h1>
+  <p class="sub">Un agente de IA de Marblism que atiende, califica y rutea a cada prospecto, sin bloqueos de WhatsApp y sin Excel.</p>
+  <div class="facts">
+    <span class="y">Front end: Marblism</span>
+    <span>Back end: opcional, con tools externas</span>
+    <span>Atención 24/7</span>
+  </div>
+
+  <section id="hoy">
+    <h2><span class="n">01</span>Cómo funciona hoy</h2>
+    <ul>
+      <li><b>WhatsApp Business gratis como único canal:</b> se bloquea por más de 48 horas, una y otra vez.</li>
+      <li><b>Mientras está bloqueado, nadie atiende:</b> los prospectos se quedan sin respuesta y se pierden.</li>
+      <li><b>Todo se guarda a mano en Excel:</b> copiar, pegar, versiones duplicadas y datos incompletos.</li>
+      <li><b>Sin filtro ni ruteo:</b> el equipo revisa a cada persona uno por uno y reenvía manualmente.</li>
+      <li><b>Sin visibilidad:</b> no hay forma rápida de saber cuántos aplicaron, a qué vacante y en qué etapa van.</li>
+    </ul>
+  </section>
+
+  <section id="solucion">
+    <h2><span class="n">02</span>La solución</h2>
+    <p class="note">Un agente de IA que hace el primer filtro completo y deja al equipo humano solo las decisiones.</p>
+    <div class="flow">
+      <div class="step"><div class="k"><i>1</i>Atiende</div><p>Responde al instante, 24/7, por WhatsApp oficial y web. Explica vacantes, requisitos y fechas.</p></div>
+      <div class="step"><div class="k"><i>2</i>Califica</div><p>Hace las preguntas de cada vacante, pide documentos y asigna un puntaje según los criterios del gobierno.</p></div>
+      <div class="step"><div class="k"><i>3</i>Rutea</div><p>Manda a cada candidato a la dependencia y al reclutador correcto, y agenda la entrevista.</p></div>
+      <div class="step"><div class="k"><i>4</i>Registra</div><p>Todo queda en una base de datos con tablero por vacante y etapa. Adiós al Excel manual.</p></div>
+    </div>
+  </section>
+
+  <section id="deal">
+    <h2><span class="n">03</span>El deal</h2>
+    <div class="deal">
+      <div class="box main">
+        <span class="lbl">Incluido</span>
+        <h3>Front end: Marblism</h3>
+        <ul>
+          <li>Agente de IA que conversa con los prospectos.</li>
+          <li>Flujos de calificación por vacante y dependencia.</li>
+          <li>Ruteo, agenda de entrevistas y seguimiento.</li>
+          <li>Recordatorios y respuestas a preguntas frecuentes.</li>
+          <li>Tono institucional, en español, aprobado por el gobierno.</li>
+        </ul>
+      </div>
+      <div class="box opt">
+        <span class="lbl">Opcional</span>
+        <h3>Back end: tools externas</h3>
+        <ul>
+          <li><b>WhatsApp Business Platform (API oficial de Meta)</b> vía un proveedor certificado: es lo que elimina los bloqueos.</li>
+          <li>Base de datos y tablero: Google Sheets, Airtable o el sistema que ya use el gobierno.</li>
+          <li>Integración con su ATS o sistema de RH, si existe.</li>
+          <li>Migración del histórico en Excel.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="necesitamos">
+    <h2><span class="n">04</span>Qué necesitamos del gobierno</h2>
+    <ul>
+      <li>Un número dedicado para el canal oficial de WhatsApp.</li>
+      <li>Lista de vacantes con requisitos, documentos y criterios de calificación.</li>
+      <li>Mapa de ruteo: qué dependencia y qué responsable recibe a qué perfil.</li>
+      <li>Los Excel actuales, para migrar el histórico.</li>
+      <li>Aviso de privacidad y lineamientos de datos personales aplicables a sujetos obligados.</li>
+      <li>Una persona del equipo como enlace para aprobar flujos y textos.</li>
+    </ul>
+  </section>
+
+  <section id="exito">
+    <h2><span class="n">05</span>Cómo medimos el éxito</h2>
+    <ul>
+      <li><b>Cero días de canal bloqueado.</b></li>
+      <li><b>Respuesta en menos de 1 minuto</b> a cualquier hora.</li>
+      <li><b>100% de los prospectos registrados</b> con su etapa y vacante.</li>
+      <li><b>Menos horas del equipo</b> en filtro inicial y captura de datos.</li>
+      <li><b>Ruteo correcto</b> a la dependencia desde el primer contacto.</li>
+    </ul>
+  </section>
+
+  <section id="fases">
+    <h2><span class="n">06</span>Fases propuestas</h2>
+    <div class="phases">
+      <div class="ph"><b>Semanas 1 y 2</b><h4>Diagnóstico y configuración</h4><p>Vacantes, criterios, ruteo, canal oficial y textos aprobados.</p></div>
+      <div class="ph"><b>Semanas 3 y 4</b><h4>Piloto</h4><p>Una convocatoria real con el agente. Ajustes con el equipo de RH.</p></div>
+      <div class="ph"><b>Semana 5 en adelante</b><h4>Escalar</h4><p>Todas las dependencias y convocatorias, con tablero y reportes.</p></div>
+    </div>
+  </section>
+
+  <footer>Marblism · Brief de reclutamiento con IA para el Gobierno del Estado de Yucatán · Diciembre 2026 · Documento de trabajo, sujeto a validación</footer>
+</div>
+</body>
+</html>
